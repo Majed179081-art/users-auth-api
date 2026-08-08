@@ -1,178 +1,164 @@
 # Users & Auth API
 
-نظام مصادقة متكامل جاهز للإنتاج مع صلاحيات وأمان عالي.
+A production-ready authentication system with role-based access control and advanced security features.
 
 ---
 
-## عن المشروع
+## About the Project
 
-هذا مشروع خادم (API) متكامل لإدارة المستخدمين والمصادقة، مبني باستخدام Node.js و Express و MongoDB. صمم ليكون جاهزاً للاستخدام في أي تطبيق مستقبلي مع أعلى معايير الأمان.
-
----
-
-## المميزات
-
-- تسجيل مستخدم جديد
-- تسجيل دخول مع رمز مميز (JWT)
-- عرض بيانات المستخدم الشخصية
-- تحديث بيانات المستخدم
-- تغيير كلمة المرور
-- حذف الحساب
-- حماية المسارات باستخدام رمز مميز
-- صلاحيات وإدارة الأدوار
-- حماية من هجمات الحقن في قاعدة البيانات
-- تحديد عدد الطلبات لمنع هجمات الحرمان من الخدمة
-- تأمين رؤوس الصفحات (Headers)
+This is a fully integrated API server for user management and authentication, built with Node.js, Express, and MongoDB. Designed to be reusable in any future application with the highest security standards.
 
 ---
 
-## التقنيات المستخدمة
+## Features
 
-- Node.js مع Express
-- قاعدة البيانات MongoDB مع Mongoose
-- نظام المصادقة باستخدام JWT
-- أدوات الأمان: Helmet و Rate Limiting
-- توثيق الواجهات باستخدام Swagger
-
----
-
-## واجهات البرمجة
-
-### المصادقة
-
-- تسجيل مستخدم جديد: POST على /api/v1/auth/register
-- تسجيل دخول: POST على /api/v1/auth/login
-
-### المستخدم
-
-- عرض بياناتي: GET على /api/v1/users/me
-- تحديث بياناتي: PUT على /api/v1/users/me
-- تغيير كلمة المرور: PUT على /api/v1/users/change-password
-- حذف حسابي: DELETE على /api/v1/users/me
-
-### ملاحظة حول الحماية
-
-جميع واجهات المستخدم تتطلب رمزاً مميزاً يصدر بعد تسجيل الدخول، ويوضع في رأس الطلب Authorization.
+- User registration
+- Login with JWT token
+- View personal profile
+- Update user profile
+- Change password
+- Delete account
+- Route protection using JWT
+- Role-based access control
+- NoSQL injection protection
+- Rate limiting to prevent DDoS attacks
+- Secure HTTP headers
 
 ---
 
-## التوثيق التفاعلي
+## Technologies Used
 
-يمكن الوصول إلى توثيق الواجهات التفاعلي عبر الرابط:
+- Node.js with Express
+- MongoDB with Mongoose
+- JWT-based authentication
+- Security: Helmet and Rate Limiting
+- API documentation with Swagger
+
+---
+
+## API Endpoints
+
+### Authentication
+
+- Register a new user: POST `/api/v1/auth/register`
+- Login: POST `/api/v1/auth/login`
+
+### User Profile
+
+- Get my profile: GET `/api/v1/users/me`
+- Update my profile: PUT `/api/v1/users/me`
+- Change password: PUT `/api/v1/users/change-password`
+- Delete my account: DELETE `/api/v1/users/me`
+
+### Security Note
+
+All user endpoints require a valid JWT token, which is obtained after login and must be sent in the `Authorization` header.
+
+---
+
+## Interactive Documentation
+
+Swagger UI is available at:
 
 http://localhost:3000/api-docs
 
 ---
 
-## صور من التطبيق
+## Screenshots
 
-### تسجيل مستخدم جديد
+### User Registration
 
-تظهر الصورة طلب تسجيل مستخدم جديد مع البيانات المطلوبة.
+Shows the registration request with required user data.
 
-### تسجيل الدخول
+### User Login
 
-تظهر الصورة طلب تسجيل الدخول واستلام الرمز المميز.
+Shows the login request and the returned JWT token.
 
-### عرض بيانات المستخدم
+### Get User Profile
 
-تظهر الصورة طلب عرض بيانات المستخدم الشخصية مع الرمز المميز.
+Shows the protected profile request using the JWT token.
 
-### تحديث بيانات المستخدم
+### Update Profile
 
-تظهر الصورة طلب تحديث الاسم أو البريد الإلكتروني.
+Shows the request to update name or email.
 
-### تغيير كلمة المرور
+### Change Password
 
-تظهر الصورة طلب تغيير كلمة المرور مع التأكد من كلمة المرور الحالية.
+Shows the password change request with current password verification.
 
-### حذف الحساب
+### Delete Account
 
-تظهر الصورة طلب حذف الحساب نهائياً.
-
----
-
-## ميزات الأمان
-
-- المصادقة باستخدام JWT: لا يتم تخزين حالة المستخدم على الخادم
-- إدارة الصلاحيات: نظام أدوار للتحكم في الوصول
-- تأمين الرؤوس: حماية من هجمات XSS و Clickjacking
-- تحديد عدد الطلبات: يسمح بـ 100 طلب لكل 15 دقيقة لكل عنوان IP
-- منع حقن NoSQL: تنظيف مدخلات المستخدم قبل إرسالها لقاعدة البيانات
+Shows the account deletion request.
 
 ---
 
-## طريقة التشغيل
+## Security Features
 
-### المتطلبات الأساسية
+- JWT Authentication: Stateless authentication
+- RBAC: Role-based access control
+- Helmet: Protection against XSS and Clickjacking
+- Rate Limiting: 100 requests per 15 minutes per IP
+- NoSQL Injection Prevention: Sanitizes user input
 
-- Node.js مثبت على الجهاز
-- MongoDB مثبتة على الجهاز أو حساب على MongoDB Atlas
+---
 
-### خطوات التشغيل
+## Getting Started
 
-انسخ المشروع من GitHub
+### Prerequisites
 
-git clone <رابط-المشروع>
+- Node.js installed
+- MongoDB installed locally or MongoDB Atlas account
 
-انتقل إلى مجلد المشروع
+### Installation
 
+Clone the repository
+
+```bash
+git clone <repository-url>
+Navigate to the project folder
+
+bash
 cd users-auth-api
+Install dependencies
 
-ثبت الحزم المطلوبة
-
+bash
 npm install
+Create a .env file and add the following variables
 
-أنشئ ملف البيئة .env وأضف المتغيرات التالية
-
+env
 MONGODB_URI=mongodb://localhost:27017/users_auth_db
 PORT=3000
 JWT_SECRET=your_super_secret_key
+Running the Application
+Start in development mode
 
-لتشغيل المشروع في وضع التطوير
-
+bash
 npm run dev
+Start in production mode
 
-لتشغيل المشروع في وضع الإنتاج
-
+bash
 npm start
+Project Structure
+server.js: Entry point
 
----
+src/: Main source code
 
-## هيكل المشروع
+src/config/: Project configuration
 
-المجلد الرئيسي يحتوي على الملفات التالية:
+src/models/: Database models
 
-- server.js: نقطة بداية التشغيل
-- مجلد src: يحتوي على كل الكود الأساسي
-- مجلد src/config: إعدادات المشروع
-- مجلد src/models: نماذج قاعدة البيانات
-- مجلد src/services: منطق الأعمال
-- مجلد src/controllers: معالجة الطلبات والردود
-- مجلد src/routes: تعريف المسارات
-- مجلد src/middlewares: برمجيات وسيطة للمصادقة والصلاحيات
-- مجلد src/utils: دوال مساعدة
+src/services/: Business logic
 
----
+src/controllers/: Request handlers
 
-## الترخيص
+src/routes/: Route definitions
 
-هذا المشروع مرخص تحت رخصة MIT ويمكن استخدامه في أي مشروع تجاري أو شخصي.
+src/middlewares/: Authentication and authorization middleware
 
----
+src/utils/: Helper functions
 
-## التواصل
+License
+This project is licensed under the MIT License and can be used in commercial or personal projects.
 
-للاستفسارات أو الاقتراحات، يمكن التواصل عبر حساب GitHub.
-
-
-## فيديوهات توضيحية
-### تسجيل دخول مستخدم
-A quick walkthrough of the login process using valid credentials and receiving a JWT token in response.
-
-[▶️ Watch the video](./screenshots/Screen%20Recording%202026-08-08%20212148.mp4)
-
-### جلب بورفايل المستخدم الحالي
-A demonstration of accessing the protected `/users/me` endpoint by passing the JWT token in the Authorization header.
-
-[▶️ Watch the video](./screenshots/Screen%20Recording%202026-08-08%20212504.mp4)
+Contact
+For questions or suggestions, feel free to reach out via GitHub.
